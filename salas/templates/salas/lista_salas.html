@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>Salas disponibles</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>Nombre</th>
+        <th>Capacidad máxima</th>
+        <th>Habilitada</th>
+        <th>Disponibilidad</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for sala in salas %}
+        <tr>
+            <td>{{ sala.nombre }}</td>
+            <td>{{ sala.capacidad_maxima }}</td>
+            <td>{{ sala.habilitada|yesno:"Sí,No" }}</td>
+            <td>
+                {% if sala.disponible %}
+                    Disponible
+                {% else %}
+                    Reservada
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'detalle_sala' sala.id %}">Ver detalle</a>
+                {% if sala.disponible and sala.habilitada %}
+                    | <a href="{% url 'crear_reserva_sala' sala.id %}">Reservar</a>
+                {% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="5">No hay salas registradas.</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

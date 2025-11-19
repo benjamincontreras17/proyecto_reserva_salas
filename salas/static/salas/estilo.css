@@ -1,0 +1,88 @@
+/* Fuente moderna */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #181818;
+    color: #e6e6e6;
+    margin: 0;
+    padding: 0;
+}
+
+/* NAV superior */
+header {
+    background: #202020;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+    color: #ffffff;
+}
+
+/* Botones */
+nav a {
+    text-decoration: none;
+    display: inline-block;
+    padding: 10px 18px;
+    background: #303030;
+    color: white;
+    border-radius: 6px;
+    margin: 0 6px;
+    transition: 0.3s;
+    border: 1px solid #444;
+}
+
+nav a:hover {
+    background: #444;
+    transform: translateY(-2px);
+}
+
+/* Contenido centrado */
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #202020;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #333;
+    padding: 12px;
+    text-align: left;
+    font-weight: bold;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #333;
+}
+
+tr:hover {
+    background: #292929;
+}
+
+/* Tarjetas */
+.card {
+    background: #202020;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+
+/* Footer */
+footer {
+    margin-top: 60px;
+    text-align: center;
+    color: #555;
+}

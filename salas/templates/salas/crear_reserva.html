@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>Crear reserva de sala</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Reservar</button>
+</form>
+
+{% if form.errors %}
+    <div>
+        <h3>Errores:</h3>
+        {{ form.errors }}
+    </div>
+{% endif %}
+{% endblock %}

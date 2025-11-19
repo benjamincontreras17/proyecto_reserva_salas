@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<h2>Detalle de la sala: {{ sala.nombre }}</h2>
+
+<ul>
+    <li>Capacidad máxima: {{ sala.capacidad_maxima }}</li>
+    <li>Habilitada: {{ sala.habilitada|yesno:"Sí,No" }}</li>
+    <li>Disponibilidad actual:
+        {% if sala.disponible %}
+            Disponible
+        {% else %}
+            Reservada
+        {% endif %}
+    </li>
+</ul>
+
+{% if reserva_activa %}
+    <h3>Reserva en curso</h3>
+    <p><strong>RUT:</strong> {{ reserva_activa.rut }}</p>
+    <p><strong>Hora inicio:</strong> {{ reserva_activa.fecha_hora_inicio }}</p>
+    <p><strong>Hora término:</strong> {{ reserva_activa.fecha_hora_termino }}</p>
+{% else %}
+    <p>Esta sala no tiene reservas activas en este momento.</p>
+{% endif %}
+
+{% if sala.disponible and sala.habilitada %}
+    <a href="{% url 'crear_reserva_sala' sala.id %}">Reservar esta sala</a>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteca ITID - Gestión de Salas</title>
+
+    <link rel="stylesheet" href="{% static 'salas/estilo.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>Biblioteca ITID - Gestión de Salas de Estudio</h1>
+    <nav>
+        <a href="{% url 'lista_salas' %}">Inicio</a>
+        <a href="{% url 'crear_reserva' %}">Reservar sala</a>
+    </nav>
+</header>
+
+<main>
+    {% block contenido %}{% endblock %}
+</main>
+
+<footer>
+    Programación Back End - Django
+</footer>
+
+</body>
+</html>
